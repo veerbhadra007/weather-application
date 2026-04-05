@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #ffffff;
+            color: #4e54c8;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+        }
+
+        .forgot-pass {
+            display: block;
+            margin-top: 1rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .forgot-pass:hover {
+            color: #ffffff;
+        }
+
+        .login-info {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Recovery Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            background: #ffffff;
+            color: #4e54c8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <main class="weather-card login-card">
+            <header>
+                <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Weather</h1>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Please sign in to continue</p>
+            </header>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter username" style="width: 100%;" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password" style="width: 100%;" required>
+                </div>
+
+                <div id="login-error" class="error-message">Invalid username or password</div>
+
+                <button type="submit" class="login-btn">Login</button>
+                <a class="forgot-pass" id="forgot-link">Forgot Password?</a>
+            </form>
+
+        </main>
+    </div>
+
+    <!-- Recovery Modal -->
+    <div id="recovery-modal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1rem;">Recovery Info</h2>
+            <p style="color: var(--text-muted); line-height: 1.6;">
+                Access is restricted.<br>
+                Please contact <strong>Veerbhadra Swamy</strong> if you have forgotten your credentials.
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: #ffd700;">
+                Tip: In a real app, we would send a reset link to your email.
+            </p>
+            <button class="close-modal" id="close-modal">Back to Login</button>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        Developed by <span>Veerbhadra Swamy</span>
+    </footer>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+        const forgotLink = document.getElementById('forgot-link');
+        const recoveryModal = document.getElementById('recovery-modal');
+        const closeModal = document.getElementById('close-modal');
+
+        // Login Logic
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (user === 'admin' && pass === 'password123') {
+                localStorage.setItem('isAuthenticated', 'true');
+                window.location.href = 'index.html';
+            } else {
+                loginError.style.display = 'block';
+                setTimeout(() => loginError.style.display = 'none', 3000);
+            }
+        });
+
+        // Forgot Password Logic
+        forgotLink.addEventListener('click', () => {
+            recoveryModal.style.display = 'flex';
+        });
+
+        closeModal.addEventListener('click', () => {
+            recoveryModal.style.display = 'none';
+        });
+
+        // Close modal on click outside
+        window.addEventListener('click', (e) => {
+            if (e.target === recoveryModal) {
+                recoveryModal.style.display = 'none';
+            }
+        });
+
+        if (localStorage.getItem('isAuthenticated') === 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>

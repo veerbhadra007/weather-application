@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather | Modern Weather Pro</title>
+    <meta name="description"
+        content="Get real-time weather updates. Accurate temperature, humidity, and wind speed for any city worldwide.">
+    <script>
+        // Check authentication before displaying the page
+        if (localStorage.getItem('isAuthenticated') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="display: flex; flex-direction: column; overflow-x: hidden;">
+    <!-- Background Audio -->
+    <audio id="bg-audio" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_c8c8a73456.mp3" type="audio/mpeg">
+    </audio>
+    <div id="music-control" class="music-control">
+        <button id="music-toggle" title="Toggle Music">🎵</button>
+    </div>
+    <div class="container">
+        <main class="weather-card">
+            <header class="app-header" style="justify-content: space-between;">
+                <h1 class="logo-text">Weather</h1>
+                <button id="logout-btn"
+                    style="background: rgba(255, 255, 255, 0.1); border: 1px solid var(--card-border); color: white; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;">Logout</button>
+            </header>
+
+            <div class="search-container">
+                <div style="position: relative; flex: 1; display: flex; gap: 10px;">
+                    <div style="flex: 1; position: relative;">
+                        <input type="text" id="city-input" placeholder="Enter city name..." autocomplete="off">
+                        <div id="suggestions" class="suggestions-list"></div>
+                    </div>
+                    <button id="search-btn">Search</button>
+                </div>
+            </div>
+
+            <div id="error-msg" class="error-message">City not found. Please try again.</div>
+
+            <div id="loader" class="loader"></div>
+            <div id="search-status"
+                style="text-align: center; color: var(--text-muted); margin-bottom: 1rem; display: none; font-size: 0.9rem;">
+            </div>
+
+            <div id="weather-display" class="weather-info">
+                <div class="location">
+                    <div id="city-name" class="city">London</div>
+                    <div id="country-name" class="country">United Kingdom</div>
+                </div>
+
+                <div id="local-time" class="local-time">2026-02-19 20:14</div>
+
+                <div class="main-temp">
+                    <span id="temp-value">22</span>
+                    <span class="unit">°C</span>
+                </div>
+
+                <div id="weather-desc" class="description">Partly Cloudy</div>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Humidity</span>
+                        <span id="humidity-value" class="detail-value">45%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Wind</span>
+                        <span id="wind-value" class="detail-value">12 km/h</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Feels Like</span>
+                        <span id="feels-like-value" class="detail-value">24°C</span>
+                    </div>
+                </div>
+
+                <div id="map-container" class="map-container">
+                    <iframe id="map-iframe" src="" loading="lazy" title="Current Weather Location Map"></iframe>
+                </div>
+            </div>
+
+            <!-- Placeholder for when no city is searched -->
+            <div id="welcome-msg">
+                <p>Search for a city to see current weather details.</p>
+            </div>
+        </main>
+    </div>
+
+    <footer class="app-footer">
+        Developed by <span>Veerbhadra Swamy</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
